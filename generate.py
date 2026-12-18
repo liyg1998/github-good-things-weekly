@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fetch public GitHub candidates and prepare a readable weekly page dataset."""
 import base64
+import html
 import json
 import os
 import re
@@ -46,9 +47,11 @@ def clean_markdown(text):
         if not s or s.startswith(('```','![','<','|','[!','<!--')):
             continue
         s=re.sub(r'^#{1,6}\s*','',s)
+        s=re.sub(r'<[^>]*>', ' ', s)
         s=re.sub(r'\[([^]]+)\]\([^)]+\)',r'\1',s)
         s=re.sub(r'`([^`]+)`',r'\1',s)
         s=re.sub(r'[*_>#]','',s).strip()
+        s=html.unescape(re.sub(r'\s+', ' ', s))
         if s and not s.startswith(('http://','https://')):
             lines.append(s)
         if len(' '.join(lines))>650:
