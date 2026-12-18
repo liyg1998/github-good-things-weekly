@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ff">
+  <meta name="description" content="每周精选值得了解的 GitHub 开源项目，附用途、亮点、维护情况与试用前检查。">
+  <title>GitHub 好东西 · 每周发现</title>
+  <style>
+    :root{color-scheme:light;--ink:#20203a;--muted:#666783;--purple:#6558d3;--line:#e7e5f2;--paper:#fff;--bg:#f7f6fc;--mint:#e9f8f2;--amber:#fff4db}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#eeebff 0,transparent 38rem),var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+    a{color:var(--purple);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:auto;padding:28px 22px 64px}
+    header{padding:46px 0 25px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;color:var(--purple);font-size:.76rem;font-weight:800}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}.hero h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0}.hero p{max-width:680px;color:var(--muted);margin:0}.updated{white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:var(--muted);font-size:.86rem}
+    .intro{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0 30px}.intro div{background:#ffffffbd;border:1px solid var(--line);border-radius:16px;padding:15px 17px;color:var(--muted);font-size:.9rem}.intro strong{display:block;color:var(--ink);margin-bottom:3px}
+    .toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:24px 0}.search{flex:1;min-width:220px}.search input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;font:inherit;outline-color:var(--purple)}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:#fff;color:var(--muted);cursor:pointer;font:inherit;font-size:.86rem}.filter.active{background:var(--purple);border-color:var(--purple);color:#fff}
+    .summary{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:10px 2px 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:20px 21px;box-shadow:0 7px 25px #3028660a;display:flex;flex-direction:column;min-height:310px}.card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.category{font-size:.76rem;font-weight:750;color:var(--purple);background:#f0eeff;padding:5px 9px;border-radius:999px}.stars{color:#8a6310;background:var(--amber);border-radius:999px;padding:4px 9px;white-space:nowrap;font-size:.8rem}.card h2{font-size:1.25rem;letter-spacing:-.02em;margin:13px 0 5px}.card h2 a{color:var(--ink)}.tagline{color:var(--muted);font-size:.95rem;margin:0 0 14px}.explain{background:#f8f7fc;border-left:3px solid #bcb4ff;border-radius:0 9px 9px 0;padding:11px 13px;margin:0 0 13px;font-size:.9rem}.reason{color:#365c4b;background:var(--mint);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.88rem}.checks{font-size:.86rem;color:var(--muted);margin:0 0 14px}.meta{margin-top:auto;padding-top:13px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:.8rem}.meta span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.empty,.error{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;color:var(--muted);grid-column:1/-1}.error{border-color:#f2c7c7;color:#8d3d3d}.skeleton{height:300px;background:linear-gradient(90deg,#fff,#f0eef8,#fff);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:19px}@keyframes shimmer{to{background-position:-200% 0}}
+    footer{margin-top:30px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:.84rem}.fine{font-size:.78rem;color:#8989a1}
+    @media(max-width:760px){.hero{display:block}.updated{display:inline-block;margin-top:17px}.intro{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.wrap{padding-inline:16px}.card{min-height:0}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">OPEN SOURCE · WEEKLY FINDS</div>
+    <div class="hero"><div><h1>GitHub 好东西</h1><p>每周挑一些值得认识的开源项目。先讲清楚它解决什么问题、可能适合什么场景，以及试用前需要核实的事项；这里只做发现，不会自动安装。</p></div><div class="updated" id="updated">正在读取本周更新…</div></div>
+  </header>
+  <section class="intro" aria-label="阅读指南">
+    <div><strong>项目在做什么</strong>结合仓库简介与 README 开头整理用途。</div>
+    <div><strong>为什么收录</strong>说明它对应的使用方向和可关注的价值。</div>
+    <div><strong>试用前看这里</strong>查看维护时间、许可证、技术栈和部署限制。</div>
+  </section>
+  <section class="toolbar" aria-label="筛选项目"><div class="search"><input id="search" type="search" placeholder="搜项目名、用途或技术" aria-label="搜索项目"></div><div class="filters" id="filters"></div></section>
+  <div class="summary"><span id="count">正在载入项目…</span><span>按分类与关键词筛选</span></div>
+  <section class="grid" id="projects" aria-live="polite"><div class="skeleton"></div><div class="skeleton"></div></section>
+  <footer><div>每周自动更新 · 数据来自 GitHub 公共仓库信息与 README。Stars 只反映关注度，不能代表质量或安全性。</div><div class="fine">使用前请自行核实许可证、平台支持、依赖、权限要求与数据处理方式。收录不代表背书，也不代表已测试。</div></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);let all=[],active='全部';
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function categories(){const cats=['全部',...new Set(all.map(x=>x.category))];$('#filters').innerHTML=cats.map(c=>`<button class="filter ${c===active?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');$('#filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{active=b.dataset.cat;categories();render()})}
+function card(x){const topics=(x.topics||[]).slice(0,4).join(' · ')||x.language||'开源项目';const stars=Number(x.stars||0).toLocaleString('zh-CN');return `<article class="card"><div class="card-top"><span class="category">${esc(x.category)}</span><span class="stars">★ ${stars}</span></div><h2><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.name)}</a></h2><p class="tagline">${esc(x.description||'仓库没有提供简短简介，可查看 README 了解。')}</p><div class="explain"><strong>用途说明：</strong>${esc(x.overview||x.description||'建议打开 README 查看项目目标与主要功能。')}</div><div class="reason"><strong>收录理由：</strong>${esc(x.reason||'这个项目符合本期关注方向，建议结合自己的需求再判断。')}</div><p class="checks"><strong>试用前核实：</strong>${esc(x.checks||'确认支持的平台、安装步骤、数据存放位置和权限范围。')}</p><div class="meta"><span>${esc(x.language||'语言未注明')} · ${esc(x.license||'许可证未注明')}</span><span>最近更新 ${esc(x.updated||'未知')}</span></div><div class="meta"><span>${esc(topics)}</span><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">查看仓库 ↗</a></div></article>`}
+function render(){const q=$('#search').value.trim().toLowerCase();const rows=all.filter(x=>(active==='全部'||x.category===active)&&(!q||[x.name,x.description,x.overview,x.reason,x.language,...(x.topics||[])].join(' ').toLowerCase().includes(q)));$('#count').textContent=`显示 ${rows.length} / ${all.length} 个候选项目`;$('#projects').innerHTML=rows.length?rows.map(card).join(''):'<div class="empty">没有符合条件的项目，换个关键词或分类试试。</div>'}
+$('#search').addEventListener('input',render);
+fetch('./data.json?'+Date.now()).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(d=>{all=d.projects||[];$('#updated').textContent=`最近更新 ${d.updatedAt||'未知'} · ${all.length} 个项目`;categories();render()}).catch(e=>{$('#updated').textContent='暂时无法读取更新';$('#count').textContent='数据加载失败';$('#projects').innerHTML=`<div class="error">页面已打开，但本周数据暂时不可用。请稍后刷新。<br><small>${esc(e.message)}</small></div>`});
+</script>
+</body>
+</html>

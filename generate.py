@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Fetch public GitHub candidates and prepare a readable weekly page dataset."""
+import base64
+import json
+import os
+import re
+from datetime import datetime, timezone
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+
+OUT = os.path.join(os.path.dirname(__file__), 'data.json')
+TOKEN = os.environ.get('GITHUB_TOKEN', '')
+SEARCHES = [
+    ('AI 与 Agent', 'topic:agent OR topic:llm stars:>500 pushed:>=2025-12-01'),
+    ('工作效率', 'topic:productivity stars:>300 pushed:>=2025-12-01'),
+    ('Windows 工具', 'windows automation language:PowerShell stars:>100 pushed:>=2025-12-01'),
+    ('文件与资料', 'OCR OR file-management stars:>300 pushed:>=2025-12-01'),
+    ('自托管与生活', 'topic:self-hosted stars:>1000 pushed:>=2025-12-01'),
+]
+REASONS = {
+    'AI 与 Agent': '关注 AI 助手、Agent 或大模型应用，可能对自动化与开发流程有参考价值；具体能力以项目文档为准。',
+    '工作效率': '围绕任务、知识整理或流程效率，适合看看能否减少重复操作；先确认使用方式和数据保存位置。',
+    'Windows 工具': '面向 Windows 自动化或桌面工作流；查看截图、运行要求和是否需要管理员权限。',
+    '文件与资料': '涉及文件处理、资料检索或 OCR；可重点判断能否解决现有整理与搜索中的具体问题。',
+    '自托管与生活': '可用于个人服务器、家庭服务或自托管；部署前需评估维护、备份、身份验证和公网暴露风险。',
+}
+CHECKS = {
+    'AI 与 Agent': '确认支持的模型和 API、数据是否发送到第三方、运行成本及工具权限。',
+    '工作效率': '确认功能是否覆盖你的实际流程、是否支持 Windows、数据导入导出和同步方式。',
+    'Windows 工具': '确认 Windows 版本、管理员权限需求、安装来源和卸载方式。',
+    '文件与资料': '确认支持的文件类型、批量限制、是否会覆盖原文件及数据是否上传。',
+    '自托管与生活': '确认 Docker/运行时要求、备份恢复方式、认证配置、开放端口和维护频率。',
+}
+
+def api(url):
+    headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'github-weekly-curator'}
+    if TOKEN:
+        headers['Authorization'] = 'Bearer ' + TOKEN
+    with urlopen(Request(url, headers=headers), timeout=25) as res:
+        return json.load(res)
+
+def clean_markdown(text):
+    lines=[]
+    for line in text.splitlines():
+        s=line.strip()
+        if not s or s.startswith(('```','![','<','|','[!','<!--')):
+            continue
+        s=re.sub(r'^#{1,6}\s*','',s)
+        s=re.sub(r'\[([^]]+)\]\([^)]+\)',r'\1',s)
+        s=re.sub(r'`([^`]+)`',r'\1',s)
+        s=re.sub(r'[*_>#]','',s).strip()
+        if s and not s.startswith(('http://','https://')):
+            lines.append(s)
+        if len(' '.join(lines))>650:
+            break
+    return ' '.join(lines)[:700]
+
+def readme_intro(full_name):
+    try:
+        data=api(f'https://api.github.com/repos/{full_name}/readme')
+        raw=base64.b64decode(data.get('content','')).decode('utf-8','replace')
+        return clean_markdown(raw)
+    except Exception:
+        return ''
+
+def main():
+    projects=[]; seen=set(); errors=[]
+    for category, query in SEARCHES:
+        try:
+            data=api('https://api.github.com/search/repositories?q='+quote(query)+'&sort=stars&order=desc&per_page=10')
+            accepted=0
+            for r in data.get('items',[]):
+                name=r['full_name']
+                if name in seen or r.get('fork') or r.get('archived'):
+                    continue
+                seen.add(name); accepted+=1
+                description=(r.get('description') or '').strip()
+                intro=readme_intro(name)
+                overview=description
+                if intro and (not description or len(description)<60 or intro.lower() not in description.lower()):
+                    overview=(description+' README 摘要：'+intro) if description else intro
+                projects.append({
+                    'category':category,'name':name,'url':r['html_url'],'description':description,
+                    'overview':overview[:950],'reason':REASONS[category],'checks':CHECKS[category],
+                    'stars':r.get('stargazers_count',0),'updated':(r.get('pushed_at') or r.get('updated_at') or '')[:10],
+                    'language':r.get('language') or '未注明','license':(r.get('license') or {}).get('spdx_id') or '未注明',
+                    'topics':r.get('topics') or [],
+                })
+                if accepted>=3: break
+        except Exception as e:
+            errors.append(category+': '+type(e).__name__)
+    projects.sort(key=lambda p:(p['category'], -p['stars']))
+    payload={'updatedAt':datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),'projects':projects,'warnings':errors,
+             'disclaimer':'候选由 GitHub 公共搜索结果生成，README 摘要用于快速了解，不代表安全审计或实际安装测试。'}
+    with open(OUT,'w',encoding='utf-8') as f:
+        json.dump(payload,f,ensure_ascii=False,indent=2)
+    print(f"UPDATED projects={len(projects)} warnings={len(errors)}")
+    if len(projects)<5:
+        raise SystemExit('Not enough candidate projects; refusing to publish a thin digest.')
+
+if __name__=='__main__':
+    main()
