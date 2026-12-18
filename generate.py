@@ -32,6 +32,27 @@ CHECKS = {
     '文件与资料': '确认支持的文件类型、批量限制、是否会覆盖原文件及数据是否上传。',
     '自托管与生活': '确认 Docker/运行时要求、备份恢复方式、认证配置、开放端口和维护频率。',
 }
+PURPOSE_ZH = {
+    'fleschutz/PowerShell': '收集了 600 多个独立 PowerShell 脚本，涵盖命令行、SSH 远程管理、自动化任务和学习示例。使用前应逐个检查脚本的权限与副作用。',
+    'Bananz0/GalaxyBookEnabler': '帮助非三星 Windows 电脑安装或启用部分 Galaxy Book 生态应用，例如 Quick Share 和 Samsung Notes；需先确认设备兼容性以及安装过程对系统设置的影响。',
+    'EUCPilots/evergreen-module': '用于查询常见 Windows 应用的最新版本号和下载地址，方便自动构建系统镜像或维护 Intune、ConfigMgr 软件清单。',
+    'affaan-m/ECC': '为 Claude Code、Codex、OpenCode、Cursor 等代码助手提供工程工作流配置，包括技能、记忆、安全规则和先研究再开发的流程。',
+    'ohmyzsh/ohmyzsh': '管理 Zsh 终端配置的框架，提供主题和插件来扩展命令行体验；主要适合 macOS、Linux 或 WSL 用户。',
+    'excalidraw/excalidraw': '手绘风格的在线白板，可绘制流程图、草图和线框图，支持协作；也能把编辑器嵌入其他应用。',
+    'PaddlePaddle/PaddleOCR': '从图片和 PDF 识别文字并分析文档版面，可提取表格等结构化内容，输出 Markdown 或 JSON，支持多种语言。',
+    'opendatalab/MinerU': '解析 PDF、扫描件和 Office 文档，提取文字、版面、表格与公式并输出 Markdown 或 JSON，便于检索和后续 AI 处理。',
+    'tesseract-ocr/tesseract': '开源 OCR 引擎及命令行工具，可从图片中识别文字；需要另行准备所需语言的训练数据。',
+    'awesome-selfhosted/awesome-selfhosted': '按类别整理可自行部署的免费软件目录，涵盖备份、笔记、媒体和网络服务等；它是项目索引，不是单一软件。',
+    'n8n-io/n8n': '通过可视化流程连接不同服务，也能加入代码和 AI 步骤；可选择自托管或云端运行，适合自动化重复工作。',
+    'Significant-Gravitas/AutoGPT': '提供面向研究、内容等任务的 AI 助手与工作流，可配置角色和连接服务；使用时需考虑模型费用、数据流向和工具权限。',
+}
+PURPOSE_FALLBACK_ZH = {
+    'AI 与 Agent': '面向 AI 助手或 Agent 工作流，可进一步查看模型接入方式、自动执行能力、数据流向和 API 成本。',
+    '工作效率': '围绕工作效率、知识整理或开发流程，可结合项目文档判断它能否解决具体的重复操作。',
+    'Windows 工具': '面向 Windows 自动化或桌面管理；试用前应核实系统版本、权限要求和安装来源。',
+    '文件与资料': '涉及文件处理、文档解析或 OCR；可重点查看支持的格式、批量能力和数据处理方式。',
+    '自托管与生活': '适用于自托管、个人服务器或家庭服务场景；部署前应评估维护、备份、身份验证和公网暴露风险。',
+}
 
 def api(url):
     headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'github-weekly-curator'}
@@ -84,7 +105,9 @@ def main():
                     overview=(description+' README 摘要：'+intro) if description else intro
                 projects.append({
                     'category':category,'name':name,'url':r['html_url'],'description':description,
-                    'overview':overview[:950],'reason':REASONS[category],'checks':CHECKS[category],
+                    'overview':overview[:950],
+                    'purposeZh':PURPOSE_ZH.get(name, PURPOSE_FALLBACK_ZH[category]),
+                    'reason':REASONS[category],'checks':CHECKS[category],
                     'stars':r.get('stargazers_count',0),'updated':(r.get('pushed_at') or r.get('updated_at') or '')[:10],
                     'language':r.get('language') or '未注明','license':(r.get('license') or {}).get('spdx_id') or '未注明',
                     'topics':r.get('topics') or [],
