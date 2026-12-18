@@ -81,7 +81,7 @@ def main():
                 intro=readme_intro(name)
                 overview=description
                 if intro and (not description or len(description)<60 or intro.lower() not in description.lower()):
-                    overview=(description+' README 摘要：'+intro) if description else intro
+                    overview=(description+' README overview: '+intro) if description else intro
                 projects.append({
                     'category':category,'name':name,'url':r['html_url'],'description':description,
                     'overview':overview[:950],'reason':REASONS[category],'checks':CHECKS[category],
