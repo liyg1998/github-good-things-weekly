@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-OUT = os.path.join(os.path.dirname(__file__), 'data.json')
+OUT = os.environ.get('WEEKLY_DATA_FILE', os.path.join(os.path.dirname(__file__), 'data.json'))
 TOKEN = os.environ.get('GITHUB_TOKEN', '')
 SEARCHES = [
     ('AI 与 Agent', 'topic:agent OR topic:llm stars:>500 pushed:>=2025-12-01'),
